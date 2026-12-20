@@ -24,8 +24,14 @@ I am a Data Scientist & AI Engineer with extensive experience in:
 
 ## 🏢 Professional Experience
 
-### Data Scientist & AI Engineer (Bekaert - Global Advanced Digital Solution, 2023~Present)
-- **Industrial Process Optimization (MLOps)**
+### AI Expert & Senior Software Engineer (Bosch China Innovation and Software Development Center — BCSC, Jiangsu, Wuxi, 2026 Jan~Present)
+Hiring Manager & Technical Interviewer
+- **SAP BTP Enterprise Platform & Agent Application as a Service** (SAP BTP, MCP, Google ADK orchestration)
+- **Modular & Scalable Library (MSL)** — enterprise Agent / Skill / Model asset governance & AI Gateway
+
+### Data Scientist & AI Engineer (Bekaert - Global Advanced Digital Solution, 2023~2025)
+- **Enterprise Agentic Analytics Platform (AI & MCP)**
+- **Enterprise Knowledge Chatbot (AI Application)**
 - **Sentiment Analysis (AI Application)**
 - **Patent Landscaping (AI Application)**
 
@@ -79,6 +85,8 @@ BudingBlog/
 │   │   └── avatar_1.jpeg
 │   └── images/                         # Portfolio images
 ├── projects/                           # Individual project pages
+│   ├── sap-btp-agent-platform.html
+│   ├── msl-ai-assets-platform.html
 │   ├── business-analytics-agent.html
 │   ├── fine-tuned-chatbot.html
 │   ├── galva-process-optimization.html

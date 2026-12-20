@@ -72,6 +72,13 @@
     margin-right: 0.5rem;
 }
 
+.role-subtitle {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    opacity: 0.85;
+    font-weight: 400;
+}
+
 .role-section p {
     margin-bottom: 1.5rem;
     opacity: 0.9;
@@ -183,6 +190,12 @@
 }
 
 /* Role-specific backgrounds with dark theme */
+.role-bcsc {
+    background: rgba(45, 55, 72, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid #ef4444;
+}
+
 .role-data-scientist {
     background: rgba(45, 55, 72, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.1);
