@@ -123,6 +123,15 @@ BudingBlog/
 
 This repository is configured to serve as a GitHub Pages site. The main entry point is `index.html`, which provides a professional portfolio interface for showcasing my work experience and projects.
 
+### CI/CD
+
+Pushes to **`develop`** or **`refactor`** run [`.github/workflows/pages.yml`](.github/workflows/pages.yml): quick sanity checks, then deploy to GitHub Pages via GitHub Actions.
+
+1. In repo **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
+2. Ensure the **`github-pages`** environment allows deployments from `develop` and `refactor` (**Settings → Environments**).
+
+Live site: [https://cavalryxyy.github.io/BudingBlog/](https://cavalryxyy.github.io/BudingBlog/) (the branch deployed most recently wins until the next push).
+
 ## 🛠️ Development
 
 ### Local Development
