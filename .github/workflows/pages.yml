@@ -1,0 +1,61 @@
+name: CI/CD — GitHub Pages
+
+on:
+  push:
+    branches:
+      - develop
+      - refactor
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: Sanity checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify static site entrypoints
+        run: |
+          test -f index.html
+          test -f sections/projects.html
+          test -f js/main.js
+          test -f js/load-projects.js
+          test -f js/diagram-controls.js
+          test -f css/main.css
+
+      - name: Verify project detail pages
+        run: |
+          count="$(find projects -maxdepth 1 -name '*.html' | wc -l)"
+          if [ "$count" -lt 1 ]; then
+            echo "Expected at least one project page under projects/"
+            exit 1
+          fi
+          echo "Found $count project page(s)"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - uses: actions/deploy-pages@v4
+        id: deployment
