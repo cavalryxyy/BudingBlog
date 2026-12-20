@@ -1,0 +1,279 @@
+/* BA MCP — reference architecture (content aligned to BA_MCP_agent.jpg source) */
+
+.ba-dia-workflow h2 {
+    text-align: left;
+    margin-bottom: 0.5rem;
+}
+
+.ba-dia-workflow .ba-dia__lead {
+    color: #94a3b8;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin: 0 0 1rem;
+    max-width: 54rem;
+}
+
+.ba-dia-frame {
+    display: block;
+    width: 100%;
+    min-height: 720px;
+    height: min(82vh, 780px);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 10px;
+    background: #020617;
+}
+
+.ba-dia {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1320 / 1120;
+    max-height: min(88vh, 860px);
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1a2332 0%, #0f172a 42%, #0b1220 100%);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.ba-dia svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ba-dia .ba-figure-title {
+    fill: #f1f5f9;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.01em;
+}
+
+.ba-dia .ba-pill {
+    fill: rgba(30, 41, 59, 0.85);
+    stroke: rgba(148, 163, 184, 0.35);
+    stroke-width: 1;
+}
+
+.ba-dia .ba-pill-text {
+    fill: #cbd5e1;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-tier {
+    fill: #64748b;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-tier-line {
+    stroke: rgba(100, 116, 139, 0.25);
+    stroke-width: 1;
+}
+
+.ba-dia .ba-path-band {
+    fill: url(#ba-path-b-glow);
+    stroke: rgba(253, 182, 6, 0.12);
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+.ba-dia .ba-zone {
+    fill: rgba(15, 23, 42, 0.35);
+    stroke: rgba(148, 163, 184, 0.32);
+    stroke-width: 1.5;
+    stroke-dasharray: 7 5;
+}
+
+.ba-dia .ba-zone-title {
+    fill: #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.02em;
+}
+
+.ba-dia .ba-zone-sub {
+    fill: #94a3b8;
+    font-size: 10px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-node-rect {
+    stroke-width: 1.5;
+}
+
+.ba-dia .ba-node-rect--ui { fill: #dbeafe; stroke: #2563eb; }
+.ba-dia .ba-node-rect--orch { fill: #ede9fe; stroke: #7c3aed; }
+.ba-dia .ba-node-rect--infer { fill: #fef3c7; stroke: #d97706; }
+.ba-dia .ba-node-rect--mcp { fill: #fae8ff; stroke: #c026d3; }
+.ba-dia .ba-node-rect--data { fill: #dcfce7; stroke: #16a34a; }
+.ba-dia .ba-node-rect--neutral { fill: #f8fafc; stroke: #64748b; }
+.ba-dia .ba-node-rect--field { fill: #ffffff; stroke: #cbd5e1; }
+
+.ba-dia .ba-node-title {
+    fill: #0f172a;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-node-body {
+    fill: #334155;
+    font-size: 10.5px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-node-body--path-a {
+    fill: #64748b;
+    font-size: 10px;
+}
+
+.ba-dia .ba-node-body--path-b {
+    fill: #7c2d12;
+    font-weight: 600;
+    font-size: 10.5px;
+}
+
+.ba-dia .ba-node-code {
+    fill: #1e293b;
+    font-size: 10px;
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+.ba-dia .ba-ribbon {
+    fill: #d97706;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-diamond {
+    fill: #ede9fe;
+    stroke: #7c3aed;
+    stroke-width: 1.5;
+}
+
+.ba-dia .ba-gutter {
+    stroke: rgba(56, 189, 248, 0.18);
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+.ba-dia .ba-gutter--response {
+    stroke: rgba(56, 189, 248, 0.28);
+}
+
+.ba-dia .ba-edge {
+    fill: none;
+    stroke: rgba(203, 213, 225, 0.55);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ba-dia .ba-edge--primary {
+    stroke: rgba(226, 232, 240, 0.7);
+    stroke-width: 2.25;
+}
+
+.ba-dia .ba-edge--schema {
+    stroke: rgba(253, 182, 6, 0.55);
+    stroke-width: 1.75;
+    stroke-dasharray: 4 4;
+}
+
+.ba-dia .ba-edge--data {
+    stroke: rgba(74, 222, 128, 0.55);
+    stroke-width: 2;
+}
+
+.ba-dia .ba-edge--muted {
+    stroke: rgba(148, 163, 184, 0.38);
+    stroke-width: 1.25;
+}
+
+.ba-dia .ba-node-rect--path-a {
+    opacity: 0.9;
+}
+
+.ba-dia .ba-edge--return {
+    stroke: rgba(56, 189, 248, 0.75);
+    stroke-width: 2.5;
+    stroke-dasharray: 8 6;
+}
+
+.ba-dia .ba-edge--meta {
+    stroke: rgba(148, 163, 184, 0.4);
+    stroke-width: 1.25;
+}
+
+.ba-dia .ba-badge circle {
+    fill: #1e293b;
+    stroke: #fdb606;
+    stroke-width: 2;
+}
+
+.ba-dia .ba-badge--sky circle {
+    stroke: #38bdf8;
+    fill: #0c4a6e;
+}
+
+.ba-dia .ba-badge-n {
+    fill: #fdb606;
+    font-size: 11px;
+    font-weight: 800;
+    text-anchor: middle;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-badge--sky .ba-badge-n {
+    fill: #38bdf8;
+}
+
+.ba-dia .ba-badge-label {
+    fill: #e2e8f0;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    paint-order: stroke fill;
+    stroke: #0f172a;
+    stroke-width: 3px;
+}
+
+.ba-dia .ba-badge-label--sky {
+    fill: #7dd3fc;
+}
+
+.ba-dia .ba-step {
+    fill: #e2e8f0;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ba-dia .ba-step--muted { fill: #94a3b8; font-weight: 500; }
+
+.ba-dia .ba-guide { fill: none; stroke: none; }
+
+.ba-dia .ba-token { filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.55)); }
+.ba-dia .ba-token--gold { fill: #fdb606; filter: drop-shadow(0 0 5px rgba(253, 182, 6, 0.85)); }
+.ba-dia .ba-token--green { fill: #4ade80; }
+.ba-dia .ba-token--sky { fill: #38bdf8; }
+
+@media (max-width: 768px) {
+    .ba-dia {
+        max-height: 72vh;
+        aspect-ratio: 1320 / 1160;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ba-dia .ba-token { display: none; }
+}

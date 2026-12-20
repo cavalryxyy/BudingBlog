@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 1120" role="img" aria-label="Enterprise Agentic Analytics Platform architecture">
+  <defs>
+    <marker id="ba-arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="rgba(203,213,225,0.85)" />
+    </marker>
+    <marker id="ba-arr-sky" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="rgba(56,189,248,0.95)" />
+    </marker>
+    <marker id="ba-arr-muted" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="rgba(148,163,184,0.5)" />
+    </marker>
+    <marker id="ba-arr-gold" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="rgba(253,182,6,0.95)" />
+    </marker>
+    <linearGradient id="ba-path-b-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(253,182,6,0.06)" />
+      <stop offset="55%" stop-color="rgba(253,182,6,0.04)" />
+      <stop offset="100%" stop-color="rgba(56,189,248,0.03)" />
+    </linearGradient>
+  </defs>
+
+  <!-- Value proposition strip (what / why at a glance) -->
+  <text class="ba-figure-title" x="88" y="36">Agentic analytics over a versioned lakehouse</text>
+  <rect class="ba-pill" x="88" y="48" width="198" height="26" rx="13" />
+  <text class="ba-pill-text" x="102" y="65">MCP-governed SQL tools</text>
+  <rect class="ba-pill" x="296" y="48" width="208" height="26" rx="13" />
+  <text class="ba-pill-text" x="310" y="65">Hybrid Azure OpenAI + vLLM</text>
+  <rect class="ba-pill" x="514" y="48" width="186" height="26" rx="13" />
+  <text class="ba-pill-text" x="528" y="65">Move code to data</text>
+  <rect class="ba-pill" x="710" y="48" width="220" height="26" rx="13" />
+  <text class="ba-pill-text" x="724" y="65">Version-scoped gold tables</text>
+
+  <!-- Tier rail -->
+  <text class="ba-tier" x="28" y="168">Experience</text>
+  <text class="ba-tier" x="28" y="318">Orchestration</text>
+  <text class="ba-tier" x="28" y="568">Agent + MCP</text>
+  <text class="ba-tier" x="28" y="850">Data plane</text>
+  <line class="ba-tier-line" x1="56" y1="88" x2="56" y2="1000" />
+
+  <!-- Path B story band (primary analytics corridor) -->
+  <rect class="ba-path-band" x="430" y="118" width="360" height="872" rx="8" />
+
+  <!-- Zones -->
+  <rect class="ba-zone" x="72" y="88" width="1188" height="142" rx="10" />
+  <text class="ba-zone-title" x="88" y="112">Frontend Interface &amp; Session Management</text>
+  <text class="ba-zone-sub" x="88" y="128">Natural-language question + optional data generation (version ID on every analytics request)</text>
+
+  <rect class="ba-zone" x="72" y="248" width="1188" height="188" rx="10" />
+  <text class="ba-zone-title" x="88" y="272">Backend System Architecture — Request Orchestration</text>
+  <text class="ba-zone-sub" x="88" y="288">Intent-first routing: cheap help path vs full agent + lakehouse path</text>
+
+  <rect class="ba-zone" x="72" y="448" width="1188" height="288" rx="10" />
+  <text class="ba-zone-title" x="88" y="472">AI Reasoning Core &amp; MCP Integration Hub</text>
+  <text class="ba-zone-sub" x="88" y="488">Agent plans in vLLM; only MCP exposes Synapse — no ad-hoc SQL from chat</text>
+
+  <rect class="ba-zone" x="72" y="748" width="1188" height="252" rx="10" />
+  <text class="ba-zone-title" x="88" y="772">Serverless Lakehouse &amp; Versioned Data Access</text>
+  <text class="ba-zone-sub" x="88" y="788">Serverless SQL over ADLS external tables; reads stay in-region on selected blob paths</text>
+
+  <!-- Return gutter (step 11) -->
+  <line class="ba-gutter ba-gutter--response" x1="1268" y1="148" x2="1268" y2="500" />
+
+  <!-- Edges: Path A -->
+  <path class="ba-edge ba-edge--muted" marker-end="url(#ba-arr-muted)" d="M 618 404 L 168 404" />
+
+  <!-- Edges: Path B primary (top → agent → data → agent → UI) -->
+  <path class="ba-edge ba-edge--primary" marker-end="url(#ba-arr-gold)" d="M 610 230 L 610 258" />
+  <path class="ba-edge ba-edge--primary" marker-end="url(#ba-arr)" d="M 610 302 L 610 332" />
+  <path class="ba-edge ba-edge--primary" marker-end="url(#ba-arr)" d="M 610 416 L 610 448" />
+  <path class="ba-edge ba-edge--schema" marker-end="url(#ba-arr)" d="M 610 552 L 610 522" />
+  <path class="ba-edge ba-edge--primary" marker-end="url(#ba-arr)" d="M 438 598 L 468 598" />
+  <path class="ba-edge ba-edge--data" marker-end="url(#ba-arr)" d="M 268 704 L 268 812" />
+  <path class="ba-edge ba-edge--data" marker-end="url(#ba-arr)" d="M 408 848 L 428 848" />
+  <path class="ba-edge ba-edge--data" marker-end="url(#ba-arr-muted)" d="M 668 880 L 820 880" />
+  <path class="ba-edge ba-edge--data" marker-end="url(#ba-arr)" d="M 268 812 L 268 718 L 248 718 L 248 660" />
+  <path class="ba-edge ba-edge--primary" marker-end="url(#ba-arr)" d="M 268 648 L 268 598 L 438 598" stroke-dasharray="5 4" />
+  <path class="ba-edge ba-edge--return" marker-end="url(#ba-arr-sky)" d="M 610 448 L 1268 448 L 1268 158 L 368 158" />
+  <path class="ba-edge ba-edge--meta" marker-end="url(#ba-arr-muted)" d="M 408 780 L 968 780" stroke-dasharray="6 5" />
+
+  <!-- Frontend: session row -->
+  <rect class="ba-node-rect ba-node-rect--ui" x="88" y="148" width="260" height="68" rx="8" />
+  <text class="ba-node-title" x="104" y="176">Azure Web App UI (React Framework)</text>
+  <text class="ba-node-body" x="104" y="196">Streams answers to internal users</text>
+
+  <rect class="ba-node-rect ba-node-rect--field" x="368" y="148" width="420" height="68" rx="6" />
+  <text class="ba-node-title" x="384" y="174">User Query Input</text>
+  <text class="ba-node-body" x="384" y="194">e.g. &quot;Show me Q3 Sales vs Q2&quot;</text>
+
+  <rect class="ba-node-rect ba-node-rect--field" x="808" y="148" width="300" height="68" rx="6" />
+  <text class="ba-node-title" x="824" y="174">Version Dropdown</text>
+  <text class="ba-node-body" x="824" y="194">Optional: &quot;Latest&quot; vs &quot;Archive&quot;</text>
+
+  <!-- Orchestration -->
+  <rect class="ba-node-rect ba-node-rect--orch" x="530" y="258" width="160" height="44" rx="6" />
+  <text class="ba-node-title" x="580" y="286" text-anchor="middle">FastAPI</text>
+
+  <rect class="ba-node-rect ba-node-rect--orch" x="88" y="308" width="1000" height="92" rx="6" />
+  <text class="ba-node-title" x="104" y="332">Router Map Logic</text>
+  <text class="ba-node-body" x="104" y="352">GPT-4o-mini (Intent Classifier) — classifies before any lakehouse work</text>
+  <text class="ba-node-body ba-node-body--path-a" x="104" y="382">Path A · LLM Endpoint — &quot;How to use AI&quot;</text>
+  <text class="ba-node-body ba-node-body--path-b" x="620" y="382">Path B · Analytics (needs SQL) — &quot;Company QoQ growth&quot;</text>
+  <text class="ba-ribbon" x="968" y="332">Primary story</text>
+
+  <polygon class="ba-diamond" points="610,396 632,412 610,428 588,412" />
+
+  <rect class="ba-node-rect ba-node-rect--neutral ba-node-rect--path-a" x="88" y="408" width="200" height="40" rx="6" />
+  <text class="ba-node-title" x="104" y="434">Direct LLM answer</text>
+
+  <!-- Agent: MCP gateway (left) -->
+  <rect class="ba-node-rect ba-node-rect--mcp" x="88" y="508" width="350" height="212" rx="8" />
+  <text class="ba-node-title" x="104" y="532">MCP Server (The Bridge)</text>
+  <text class="ba-node-body" x="104" y="548">Secure tool host — sole execution path to Synapse</text>
+  <rect class="ba-node-rect ba-node-rect--neutral" x="108" y="562" width="210" height="36" rx="5" />
+  <text class="ba-node-title" x="124" y="586">MCP Host Process</text>
+  <rect class="ba-node-rect ba-node-rect--field" x="108" y="606" width="310" height="46" rx="5" />
+  <text class="ba-node-title" x="124" y="626">Tool 1</text>
+  <text class="ba-node-code" x="176" y="628">list_data_versions()</text>
+  <text class="ba-node-body" x="124" y="644">Discover blob paths / catalogue</text>
+  <rect class="ba-node-rect ba-node-rect--field" x="108" y="658" width="310" height="46" rx="5" />
+  <text class="ba-node-title" x="124" y="678">Tool 2</text>
+  <text class="ba-node-code" x="176" y="680">execute_sql(version)</text>
+  <text class="ba-node-body" x="124" y="696">Parameterized T-SQL via gateway</text>
+
+  <!-- Agent: inference (right, on Path B band) -->
+  <rect class="ba-node-rect ba-node-rect--infer" x="468" y="508" width="768" height="72" rx="8" />
+  <text class="ba-node-title" x="484" y="536">vLLM Agent Logic / Inference Engine</text>
+  <text class="ba-node-body" x="484" y="558">High-throughput OSS serving — GPT-4o / LoRA + Llama-3-70B (plans tool calls, synthesizes answer)</text>
+
+  <rect class="ba-node-rect ba-node-rect--infer" x="468" y="592" width="768" height="44" rx="6" />
+  <text class="ba-node-title" x="484" y="618">Context Injection</text>
+  <text class="ba-node-body" x="640" y="618">Load Schema for &apos;Sales_Gold&apos; (step 3)</text>
+
+  <!-- Lakehouse band: left-to-right data plane story -->
+  <rect class="ba-node-rect ba-node-rect--data" x="88" y="812" width="320" height="72" rx="8" />
+  <text class="ba-node-title" x="104" y="840">Azure Synapse Serverless SQL</text>
+  <text class="ba-node-body" x="104" y="862">Queries external tables in-place (no bulk export)</text>
+
+  <rect class="ba-node-rect ba-node-rect--data" x="428" y="802" width="560" height="100" rx="8" />
+  <text class="ba-node-title" x="444" y="828">ADLS Gen2 Blob Storage</text>
+  <rect class="ba-node-rect ba-node-rect--field" x="444" y="842" width="168" height="28" rx="4" />
+  <text class="ba-node-code" x="456" y="860">/gold/sales/v_latest</text>
+  <rect class="ba-node-rect ba-node-rect--field" x="624" y="842" width="96" height="28" rx="4" />
+  <text class="ba-node-code" x="636" y="860">/v_2023</text>
+  <rect class="ba-node-rect ba-node-rect--field" x="732" y="842" width="96" height="28" rx="4" />
+  <text class="ba-node-code" x="744" y="860">/v_2024</text>
+  <text class="ba-node-body" x="444" y="892">Version ID from UI selects which generation Synapse reads</text>
+
+  <rect class="ba-node-rect ba-node-rect--data" x="1008" y="812" width="240" height="72" rx="8" />
+  <text class="ba-node-title" x="1024" y="840">External Table Map</text>
+  <text class="ba-node-body" x="1024" y="862">Virtual SQL mapping to blob paths</text>
+
+  <!-- Step badges -->
+  <g class="ba-badge" transform="translate(628,218)"><circle r="11" /><text class="ba-badge-n" y="4">1</text></g>
+  <text class="ba-badge-label" x="648" y="222">POST query + version</text>
+
+  <g class="ba-badge" transform="translate(628,344)"><circle r="11" /><text class="ba-badge-n" y="4">2</text></g>
+  <text class="ba-badge-label" x="648" y="348">Queue analytics job</text>
+
+  <g class="ba-badge" transform="translate(628,536)"><circle r="11" /><text class="ba-badge-n" y="4">3</text></g>
+  <text class="ba-badge-label" x="648" y="528">Inject Sales_Gold schema</text>
+
+  <g class="ba-badge" transform="translate(452,584)"><circle r="11" /><text class="ba-badge-n" y="4">4</text></g>
+  <text class="ba-badge-label" x="472" y="580">Agent → MCP: need data</text>
+
+  <g class="ba-badge" transform="translate(248,648)"><circle r="11" /><text class="ba-badge-n" y="4">5</text></g>
+  <text class="ba-badge-label" x="268" y="644">list_data_versions()</text>
+
+  <g class="ba-badge" transform="translate(248,758)"><circle r="11" /><text class="ba-badge-n" y="4">6</text></g>
+  <text class="ba-badge-label" x="268" y="754">execute_sql(version)</text>
+
+  <g class="ba-badge" transform="translate(388,852)"><circle r="11" /><text class="ba-badge-n" y="4">7</text></g>
+  <text class="ba-badge-label" x="408" y="848">Read current blob</text>
+
+  <g class="ba-badge" transform="translate(752,872)"><circle r="11" /><text class="ba-badge-n" y="4">8</text></g>
+  <text class="ba-badge-label" x="772" y="868">Archive generation</text>
+
+  <g class="ba-badge" transform="translate(224,688)"><circle r="11" /><text class="ba-badge-n" y="4">9</text></g>
+  <text class="ba-badge-label" x="244" y="684">Aggregated rows ↑</text>
+
+  <g class="ba-badge" transform="translate(352,628)"><circle r="11" /><text class="ba-badge-n" y="4">10</text></g>
+  <text class="ba-badge-label" x="372" y="624">Rows → vLLM reasoning</text>
+
+  <g class="ba-badge ba-badge--sky" transform="translate(1256,280)"><circle r="11" /><text class="ba-badge-n" y="4">11</text></g>
+  <text class="ba-badge-label ba-badge-label--sky" x="1224" y="300" text-anchor="end">Stream text to UI</text>
+
+  <text class="ba-step ba-step--muted" x="120" y="398">Path A</text>
+
+  <!-- Motion guides -->
+  <path id="ba-g-1" class="ba-guide" d="M 610 230 L 610 258" />
+  <path id="ba-g-2" class="ba-guide" d="M 610 416 L 610 448" />
+  <path id="ba-g-3" class="ba-guide" d="M 610 552 L 610 522" />
+  <path id="ba-g-4" class="ba-guide" d="M 438 598 L 468 598" />
+  <path id="ba-g-6" class="ba-guide" d="M 268 704 L 268 812" />
+  <path id="ba-g-7" class="ba-guide" d="M 408 848 L 428 848" />
+  <path id="ba-g-9" class="ba-guide" d="M 268 812 L 268 718 L 248 718 L 248 660" />
+  <path id="ba-g-10" class="ba-guide" d="M 268 648 L 268 598 L 468 598" />
+  <path id="ba-g-11" class="ba-guide" d="M 610 448 L 1268 448 L 1268 158 L 368 158" />
+
+  <circle class="ba-token ba-token--gold" r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#ba-g-1" /></animateMotion></circle>
+  <circle class="ba-token" r="4.5" fill="#f8fafc"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.2s"><mpath href="#ba-g-2" /></animateMotion></circle>
+  <circle class="ba-token" r="4" fill="#fef3c7"><animateMotion dur="2s" repeatCount="indefinite" begin="0.35s"><mpath href="#ba-g-3" /></animateMotion></circle>
+  <circle class="ba-token" r="4.5" fill="#f8fafc"><animateMotion dur="2.3s" repeatCount="indefinite" begin="0.45s"><mpath href="#ba-g-4" /></animateMotion></circle>
+  <circle class="ba-token ba-token--green" r="4.5"><animateMotion dur="2.9s" repeatCount="indefinite" begin="0.55s"><mpath href="#ba-g-6" /></animateMotion></circle>
+  <circle class="ba-token ba-token--green" r="4"><animateMotion dur="2.7s" repeatCount="indefinite" begin="0.65s"><mpath href="#ba-g-7" /></animateMotion></circle>
+  <circle class="ba-token ba-token--green" r="4"><animateMotion dur="3.1s" repeatCount="indefinite" begin="0.75s"><mpath href="#ba-g-9" /></animateMotion></circle>
+  <circle class="ba-token" r="4" fill="#e2e8f0"><animateMotion dur="2.5s" repeatCount="indefinite" begin="0.85s"><mpath href="#ba-g-10" /></animateMotion></circle>
+  <circle class="ba-token ba-token--sky" r="5"><animateMotion dur="4.8s" repeatCount="indefinite" begin="0.95s"><mpath href="#ba-g-11" /></animateMotion></circle>
+</svg>

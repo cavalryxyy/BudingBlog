@@ -6,7 +6,8 @@
     <title>Process Optimization using Azure ML Pipeline</title>
     <link rel="stylesheet" href="../css/project-details.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
+    <link rel="stylesheet" href="../css/architecture-stage.css">
+    </head>
 <body>
     <div class="container">
         <header>
@@ -59,19 +60,29 @@
                     </div>
                 </div>
             </div>
-
-            <div class="workflow">
+            <section class="workflow architecture-workflow">
                 <h2>System Architecture</h2>
-                <div id="diagram-container" class="diagram-container--tall">
-                    <img src="../assets/images/Galva.jpg" alt="System Architecture - Process Optimization using Azure ML Pipeline" style="width: 100%; height: auto; display: block;" />
-                    <div class="diagram-controls">
-                        <button id="zoom-in" title="Zoom In">+</button>
-                        <button id="zoom-out" title="Zoom Out">-</button>
-                        <button id="reset-view" title="Reset View">&#x21bb;</button>
+                <div class="architecture-stage">
+                    <div class="architecture-stage__particles" aria-hidden="true">
+                        <span class="architecture-stage__particle" style="--p: 0"></span>
+                        <span class="architecture-stage__particle" style="--p: 1"></span>
+                        <span class="architecture-stage__particle" style="--p: 2"></span>
+                        <span class="architecture-stage__particle" style="--p: 3"></span>
+                        <span class="architecture-stage__particle" style="--p: 4"></span>
+                    </div>
+                    <div class="architecture-stage__scan" aria-hidden="true"></div>
+                    <div id="diagram-container" class="architecture-stage__viewport diagram-container--tall">
+                        <img src="../assets/images/Galva.jpg" alt="System Architecture - Process Optimization using Azure ML Pipeline" />
+                        <div class="diagram-controls">
+                            <button id="zoom-in" title="Zoom In">+</button>
+                            <button id="zoom-out" title="Zoom Out">-</button>
+                            <button id="reset-view" title="Reset View">&#x21bb;</button>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </section>
+
+</main>
     </div>
     <script src="../js/diagram-controls.js"></script>
 </body>

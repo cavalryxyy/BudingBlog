@@ -1,0 +1,1 @@
+/* MSL flow diagram — motion respects prefers-reduced-motion via CSS; no extra logic required. */

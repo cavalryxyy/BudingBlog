@@ -1,0 +1,164 @@
+/* Dynamic presentation layer around original architecture images (source artwork preserved). */
+
+.architecture-workflow .architecture-stage {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 4px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+.architecture-workflow .architecture-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        #007bc0,
+        #fdb606,
+        #007bc0,
+        rgba(0, 123, 192, 0.2)
+    );
+    background-size: 300% 300%;
+    animation: architecture-border-flow 8s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes architecture-border-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+.architecture-stage__particles {
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.architecture-stage__particle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    offset-rotate: 0deg;
+    offset-anchor: center center;
+    animation: architecture-particle-orbit 7.5s linear infinite;
+    animation-delay: calc(var(--p, 0) * -2.4s);
+}
+
+.architecture-stage__particle:nth-child(odd) {
+    background: #fdb606;
+    box-shadow: 0 0 6px 1px rgba(253, 182, 6, 0.55);
+}
+
+.architecture-stage__particle:nth-child(even) {
+    background: #fff;
+    box-shadow:
+        0 0 4px 1px rgba(126, 182, 255, 0.9),
+        0 0 8px 2px rgba(0, 123, 192, 0.35);
+}
+
+.architecture-stage__particle {
+    offset-path: rect(0px auto auto 0px round 6px);
+}
+
+@keyframes architecture-particle-orbit {
+    0% {
+        opacity: 0;
+        offset-distance: 0%;
+    }
+    5% {
+        opacity: 1;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        offset-distance: 100%;
+    }
+}
+
+.architecture-stage__viewport {
+    position: relative;
+    z-index: 1;
+    background: #f4f4f4;
+    border: none !important;
+}
+
+.architecture-stage__viewport img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 0 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.architecture-stage__scan {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 123, 192, 0) 0%,
+        rgba(0, 123, 192, 0.06) 48%,
+        rgba(253, 182, 6, 0.08) 50%,
+        rgba(0, 123, 192, 0) 100%
+    );
+    background-size: 100% 220%;
+    animation: architecture-scan 5.5s ease-in-out infinite;
+    mix-blend-mode: multiply;
+}
+
+@keyframes architecture-scan {
+    0% {
+        background-position: 0% -120%;
+    }
+    100% {
+        background-position: 0% 120%;
+    }
+}
+
+.workflow.architecture-workflow {
+    overflow: visible;
+    background: rgba(45, 55, 72, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.workflow.architecture-workflow h2 {
+    color: #f8fafc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .architecture-workflow .architecture-stage::before,
+    .architecture-stage__particle,
+    .architecture-stage__scan {
+        animation: none !important;
+    }
+
+    .architecture-stage__particles,
+    .architecture-stage__scan {
+        display: none;
+    }
+}

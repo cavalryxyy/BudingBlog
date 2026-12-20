@@ -35,8 +35,43 @@
         updateTransform();
     }
 
+    function getDiagramNaturalSize() {
+        const root = diagramControls.contentEl;
+        if (!root) return { w: 1100, h: 680 };
+
+        const img = root.querySelector?.('.ba-arch__img');
+        if (img?.naturalWidth) {
+            return { w: img.naturalWidth, h: img.naturalHeight };
+        }
+
+        const svg = root.matches('svg') ? root : root.querySelector('svg');
+        if (svg) {
+            const vb = svg.viewBox?.baseVal;
+            if (vb?.width && vb?.height) {
+                return { w: vb.width, h: vb.height };
+            }
+            const w = parseFloat(svg.getAttribute('width'));
+            const h = parseFloat(svg.getAttribute('height'));
+            if (w && h) return { w, h };
+        }
+
+        return { w: 1100, h: 680 };
+    }
+
+    function fitBaArchView() {
+        if (!diagramControls.container?.classList.contains('ba-arch-viewport')) return false;
+        if (!diagramControls.contentEl) return false;
+
+        diagramControls.scale = 1;
+        diagramControls.panX = 0;
+        diagramControls.panY = 0;
+        updateTransform();
+        return true;
+    }
+
     function resetView() {
         if (!diagramControls.contentEl || !diagramControls.container) return;
+        if (fitBaArchView()) return;
         diagramControls.scale = 1;
         diagramControls.panX = 0;
         diagramControls.panY = 0;
@@ -112,7 +147,9 @@
         diagramControls.container = document.getElementById('diagram-container');
         if (!diagramControls.container) return;
 
-        diagramControls.contentEl = diagramControls.container.querySelector('img, svg');
+        diagramControls.contentEl = diagramControls.container.querySelector(
+            '.ba-arch__media, img, svg'
+        );
         if (!diagramControls.contentEl) return;
 
         const zoomInBtn = document.getElementById('zoom-in');
@@ -121,7 +158,29 @@
         if (!zoomInBtn || !zoomOutBtn || !resetBtn) return;
 
         setupEventListeners();
-        resetView();
+
+        const img = diagramControls.contentEl.querySelector?.('.ba-arch__img');
+        if (img && !img.complete) {
+            img.addEventListener('load', () => resetView(), { once: true });
+        } else {
+            resetView();
+        }
+
+        if (diagramControls.container.classList.contains('ba-arch-viewport')) {
+            const { w: diagramW } = getDiagramNaturalSize();
+            window.addEventListener(
+                'resize',
+                () => {
+                    if (diagramControls.scale <= Math.min(
+                        diagramControls.container.clientWidth / diagramW,
+                        1
+                    ) + 0.05) {
+                        fitBaArchView();
+                    }
+                },
+                { passive: true }
+            );
+        }
 
         if (controlsElement) {
             controlsElement.classList.remove('loading');

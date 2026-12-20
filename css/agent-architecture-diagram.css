@@ -1,0 +1,424 @@
+/* MSL-style agent data-flow diagram (ported from home-flow-* on modular-scalable-library) */
+
+.msl-flow-workflow .msl-flow-lead {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1rem;
+    max-width: 40rem;
+    margin: -0.25rem auto 1.5rem;
+    line-height: 1.5;
+}
+
+.msl-flow-board {
+    display: grid;
+    grid-template-columns: minmax(88px, 180px) minmax(0, 1fr) minmax(88px, 180px);
+    align-items: stretch;
+    column-gap: 12px;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+.msl-flow-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+}
+
+.msl-flow-row.is-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.msl-flow-card {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    min-height: 116px;
+    padding: 24px 28px;
+    background: #f4f4f4;
+    border: 0;
+    border-radius: 0;
+}
+
+.msl-flow-card-ico {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 2rem;
+    color: #007bc0;
+}
+
+.msl-flow-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    text-align: left;
+}
+
+.msl-flow-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.msl-flow-card-label {
+    color: #000;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.msl-flow-card-label.is-accent {
+    color: #007bc0;
+}
+
+.msl-flow-card-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: 400;
+    color: #141414;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.msl-flow-card-sub {
+    margin: 0;
+    color: #0d0d0d;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 22px;
+}
+
+.msl-flow-connector {
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+    height: 48px;
+    overflow: visible;
+}
+
+.msl-flow-connector.is-split {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.msl-flow-arrows-pair {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.msl-flow-arrows-pair.is-captioned {
+    gap: 8px;
+}
+
+.msl-flow-arrows-pair.is-collab {
+    position: relative;
+}
+
+.msl-flow-arrows-pair.is-collab .msl-flow-arrow-caption {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+    white-space: nowrap;
+}
+
+.msl-flow-arrow-caption {
+    color: #595959;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.msl-flow-arrow-track {
+    display: block;
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.msl-flow-arrow-track.is-query {
+    width: 18px;
+    height: 36px;
+}
+
+.msl-flow-arrow-track.is-dash {
+    width: 12px;
+    height: 35px;
+}
+
+.msl-flow-query,
+.msl-flow-dash {
+    display: block;
+}
+
+.msl-flow-dash.is-down {
+    transform: rotate(180deg);
+}
+
+.msl-flow-particle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 5px;
+    height: 5px;
+    pointer-events: none;
+    background: #fff;
+    box-shadow:
+        0 0 4px 1px rgba(126, 182, 255, 0.9),
+        0 0 8px 2px rgba(0, 123, 192, 0.4);
+    offset-rotate: 0deg;
+    offset-anchor: center center;
+    animation: msl-flow-particle-travel 6.8s linear infinite;
+    animation-delay: calc(var(--p, 0) * -2.25s);
+}
+
+.msl-flow-particle.is-query,
+.msl-flow-particle.is-dash {
+    z-index: 1;
+    width: 6px;
+    height: 6px;
+    animation-name: msl-flow-particle-arrow;
+    animation-duration: 4.2s;
+    animation-delay: calc(var(--p, 0) * -2.1s);
+}
+
+.msl-flow-particle.is-query {
+    background: #fdb606;
+    box-shadow: 0 0 4px 1px rgba(253, 182, 6, 0.55);
+}
+
+.msl-flow-particle.is-dash {
+    background: #111;
+    box-shadow: none;
+}
+
+@keyframes msl-flow-particle-travel {
+    0% {
+        opacity: 0;
+        offset-distance: 0%;
+    }
+    4% {
+        opacity: 1;
+    }
+    96% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        offset-distance: 100%;
+    }
+}
+
+@keyframes msl-flow-particle-arrow {
+    0% {
+        opacity: 0;
+        offset-distance: 0%;
+    }
+    10% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    88% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+        offset-distance: 100%;
+    }
+}
+
+/* Side rails — upload knowledge / tools */
+.msl-flow-rail {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+.msl-flow-elbow {
+    position: relative;
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-height: 40px;
+    border-radius: 0;
+    pointer-events: none;
+}
+
+.msl-flow-rail.is-left .msl-flow-elbow {
+    width: calc(50% - 2px);
+    margin-left: 50%;
+}
+
+.msl-flow-rail.is-right .msl-flow-elbow {
+    width: calc(50% - 2px);
+}
+
+.msl-flow-elbow.is-top {
+    margin-top: 46px;
+    border-top: 2px solid #007bc0;
+}
+
+.msl-flow-elbow.is-bottom {
+    margin-bottom: 46px;
+    border-bottom: 2px solid #007bc0;
+}
+
+.msl-flow-rail.is-left .msl-flow-elbow.is-top,
+.msl-flow-rail.is-left .msl-flow-elbow.is-bottom {
+    border-left: 2px solid #007bc0;
+}
+
+.msl-flow-rail.is-right .msl-flow-elbow.is-top,
+.msl-flow-rail.is-right .msl-flow-elbow.is-bottom {
+    border-right: 2px solid #007bc0;
+}
+
+.msl-flow-bracket-arrow {
+    position: absolute;
+    bottom: -1px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+}
+
+.msl-flow-rail.is-left .msl-flow-bracket-arrow {
+    right: 0;
+    transform: translateY(50%);
+    border-width: 6px 0 6px 10px;
+    border-color: transparent transparent transparent #007bc0;
+}
+
+.msl-flow-rail.is-right .msl-flow-bracket-arrow {
+    left: 0;
+    transform: translateY(50%);
+    border-width: 6px 10px 6px 0;
+    border-color: transparent #007bc0 transparent transparent;
+}
+
+.msl-flow-rail-copy {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 4px;
+    background: #fff;
+    color: #007bc0;
+}
+
+.msl-flow-rail-copy span {
+    text-align: center;
+    color: #007bc0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.msl-flow-rail-copy i {
+    font-size: 2rem;
+}
+
+.workflow.msl-flow-workflow,
+.workflow.project-flow-workflow {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem 1rem 1.75rem;
+    margin-top: 0.5rem;
+    overflow: visible;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.workflow.msl-flow-workflow::before,
+.workflow.project-flow-workflow::before {
+  display: none;
+}
+
+.msl-flow-workflow h2,
+.project-flow-workflow h2 {
+    color: #111 !important;
+    text-align: center;
+    margin-bottom: 0.75rem !important;
+}
+
+.msl-flow-workflow h2::before,
+.project-flow-workflow h2::before {
+  background: #007bc0;
+  box-shadow: none;
+}
+
+@media (max-width: 1024px) {
+    .msl-flow-board {
+        grid-template-columns: 1fr;
+    }
+
+    .msl-flow-rail {
+        display: none;
+    }
+
+    .msl-flow-row.is-split,
+    .msl-flow-connector.is-split {
+        grid-template-columns: 1fr;
+    }
+
+    .msl-flow-arrows-pair.is-collab .msl-flow-arrow-caption {
+        position: static;
+        transform: none;
+        white-space: normal;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .msl-flow-arrows-pair.is-collab {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .msl-flow-particle {
+        display: none !important;
+        animation: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .msl-flow-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 16px;
+    }
+
+    .msl-flow-card-body {
+        text-align: center;
+    }
+
+    .msl-flow-arrows-pair.is-collab .msl-flow-arrow-caption {
+        max-width: 9rem;
+    }
+}

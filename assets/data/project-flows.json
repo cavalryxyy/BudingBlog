@@ -1,0 +1,122 @@
+{
+  "sap-btp-agent-platform": {
+    "lead": "SAP BTP agent services with MCP orchestration, HANA/ERP integration, and governed LLM access.",
+    "agent": { "sub": "SAP BTP Agent Service", "badge": "Google ADK" },
+    "kb": { "sub": "Process docs & customer playbooks", "accent": true },
+    "skill": { "sub": "OData / BAPI Connectors", "badge": "MCP" },
+    "model": { "sub": "Azure OpenAI + routed OSS", "badge": "Metered gateway" },
+    "leftRail": "Upload Knowledge",
+    "rightRail": "Upload Tools",
+    "collabCaption": "Data Flow / Collaboration"
+  },
+  "business-analytics-agent": {
+    "lead": "MCP router, Synapse SQL execution, and Azure OpenAI for enterprise analytics Q&A.",
+    "agent": { "sub": "Agentic Analytics Platform", "badge": "MCP Router" },
+    "kb": { "sub": "Metrics, glossary & Lakehouse", "accent": true },
+    "skill": { "sub": "Serverless SQL / ADLS", "badge": "MCP Server" },
+    "model": { "sub": "GPT-4o + vLLM", "badge": "Azure OpenAI" },
+    "leftRail": "Upload Knowledge",
+    "rightRail": "Register Tools",
+    "collabCaption": "Query & Data Flow"
+  },
+  "fine-tuned-chatbot": {
+    "lead": "RAG over internal docs with hybrid search and fine-tuned serving on Azure ML / AKS.",
+    "agent": { "sub": "Enterprise Knowledge Chatbot", "badge": "Teams Bot" },
+    "kb": { "sub": "200+ internal documents", "accent": true },
+    "skill": { "sub": "Vector + BM25 Retrieval", "badge": "FAISS" },
+    "model": { "sub": "Llama / fine-tuned OSS", "badge": "vLLM on AKS" },
+    "leftRail": "Ingest Documents",
+    "rightRail": "Deploy Connectors",
+    "collabCaption": "Retrieval / Collaboration"
+  },
+  "sentiment-analysis": {
+    "lead": "Financial narrative extraction, RAG scoring, and regularized sentiment signals for sales insight.",
+    "agent": { "sub": "Sentiment Analysis Agent", "badge": "RAG + GPT-4o" },
+    "kb": { "sub": "Earnings & strategy text", "accent": true },
+    "skill": { "sub": "Metric extraction pipeline", "badge": "Python ETL" },
+    "model": { "sub": "GPT-4o", "badge": "Azure OpenAI" },
+    "leftRail": "Upload Reports",
+    "rightRail": "Add Parsers",
+    "collabCaption": "Data Flow / Collaboration"
+  },
+  "patent-landscaping": {
+    "lead": "LLM-assisted patent search, clustering, and landscaping for R&D planning.",
+    "agent": { "sub": "Patent Landscaping Agent", "badge": "LLM workflow" },
+    "kb": { "sub": "Patent corpuses & taxonomy", "accent": true },
+    "skill": { "sub": "Embedding & clustering", "badge": "Search API" },
+    "model": { "sub": "GPT-class models", "badge": "Azure OpenAI" },
+    "leftRail": "Upload Corpus",
+    "rightRail": "Add Tools",
+    "collabCaption": "Analysis Flow"
+  },
+  "galva-process-optimization": {
+    "lead": "SAS-to-Python migration with Azure ML pipelines for galvanizing process optimization.",
+    "agent": { "sub": "Process Optimization Orchestrator", "badge": "MLOps" },
+    "kb": { "sub": "Historian & lab datasets", "accent": true },
+    "skill": { "sub": "Feature & batch scoring", "badge": "Azure ML Pipeline" },
+    "model": { "sub": "Predictive models", "badge": "Azure ML" },
+    "leftRail": "Upload Data",
+    "rightRail": "Pipeline Steps",
+    "collabCaption": "ETL / Scoring Flow"
+  },
+  "portfolio-analysis": {
+    "lead": "Synapse ETL, warehouse modeling, and Power BI for portfolio analytics.",
+    "agent": { "sub": "Portfolio Analytics Jobs", "badge": "Synapse" },
+    "kb": { "sub": "Curated business warehouse", "accent": true },
+    "skill": { "sub": "ETL & KPI transforms", "badge": "Azure Synapse" },
+    "model": { "sub": "BI semantic models", "badge": "Power BI" },
+    "leftRail": "Ingest Sources",
+    "rightRail": "Add Datasets",
+    "collabCaption": "Data Flow"
+  },
+  "tensile-strength-predictive-model": {
+    "lead": "ML pipeline for material tensile strength prediction in manufacturing quality control.",
+    "agent": { "sub": "Strength Prediction Service", "badge": "MLOps" },
+    "kb": { "sub": "Material & test records", "accent": true },
+    "skill": { "sub": "Training & batch inferencing", "badge": "Azure ML" },
+    "model": { "sub": "Gradient boosting / ML", "badge": "Deployed endpoint" },
+    "leftRail": "Upload Data",
+    "rightRail": "Pipeline Ops",
+    "collabCaption": "Train / Infer Flow"
+  },
+  "hypothesis": {
+    "lead": "Statistical hypothesis testing and predictive models for process experiments.",
+    "agent": { "sub": "Hypothesis & Model Pipeline", "badge": "MLOps" },
+    "kb": { "sub": "Experiment results store", "accent": true },
+    "skill": { "sub": "t-tests & regression", "badge": "Scipy / ML" },
+    "model": { "sub": "Predictive estimators", "badge": "Azure ML" },
+    "leftRail": "Upload Results",
+    "rightRail": "Add Tests",
+    "collabCaption": "Analysis Flow"
+  },
+  "trajectory-tracking": {
+    "lead": "GPS trajectory processing, visualization, and analytics for fleet insights.",
+    "agent": { "sub": "Trajectory Analytics App", "badge": "Dash / Plotly" },
+    "kb": { "sub": "Trip & GPS archives", "accent": true },
+    "skill": { "sub": "Track segmentation & CV", "badge": "Pandas / OpenCV" },
+    "model": { "sub": "Pattern & metrics layer", "badge": "Analytics" },
+    "leftRail": "Upload Tracks",
+    "rightRail": "Add Processors",
+    "collabCaption": "Processing Flow"
+  },
+  "industrial-iot-optimization": {
+    "lead": "IoT ingestion, stream analytics, and CV models for manufacturing optimization.",
+    "agent": { "sub": "IoT Optimization Platform", "badge": "Azure IoT" },
+    "kb": { "sub": "Sensor & image lake", "accent": true },
+    "skill": { "sub": "Stream + CV inference", "badge": "OpenCV / ASA" },
+    "model": { "sub": "Detection & KPI models", "badge": "Azure ML" },
+    "leftRail": "Upload Assets",
+    "rightRail": "Edge Connectors",
+    "collabCaption": "Telemetry Flow"
+  },
+  "web-calculator": {
+    "lead": "Web application tier for lamellar spacing and materials calculators with API backend.",
+    "agent": { "sub": "Web Calculator App", "badge": "Flask / Web" },
+    "kb": { "sub": "Material constants & rules", "accent": true },
+    "skill": { "sub": "Calc engines & validation", "badge": "Python API" },
+    "model": { "sub": "Numerical solvers", "badge": "SciPy" },
+    "leftRail": "Upload Tables",
+    "rightRail": "Add Modules",
+    "collabCaption": "Request Flow"
+  }
+}

@@ -30,6 +30,7 @@ jobs:
           test -f js/main.js
           test -f js/load-projects.js
           test -f js/diagram-controls.js
+          test -f css/architecture-stage.css
           test -f css/main.css
 
       - name: Verify project detail pages

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Modular &amp; Scalable Library (MSL) — Enterprise AI Assets</title>
     <link rel="stylesheet" href="../css/project-details.css">
+    <link rel="stylesheet" href="../css/diagrams/ba-mcp-agent.css">
+    <style>.msl-dia-frame { min-height: 920px; height: min(92vh, 980px); }</style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
@@ -55,6 +57,18 @@
                     </div>
                 </div>
             </div>
+
+            <section class="workflow architecture-workflow ba-dia-workflow" aria-labelledby="msl-arch-heading">
+                <h2 id="msl-arch-heading">System Architecture</h2>
+                <p class="ba-dia__lead">Reference architecture aligned with the live MSL portal: client channels (portal, BCSC Agent Hub, local IDE plugin, agent groups) feed a shared asset control plane; runtime harnesses execute catalog agents that compose skills/MCP and knowledge, with every model call metered at the internal AI Gateway. Open the ⋯ menu on the diagram to export PNG or PDF.</p>
+
+                <iframe
+                    class="ba-dia-frame msl-dia-frame"
+                    title="Modular and Scalable Library (MSL) platform architecture diagram"
+                    src="../assets/diagrams/msl-ai-assets-platform-architecture.html?embed=1&amp;v=domain-label"
+                    loading="lazy"
+                ></iframe>
+            </section>
         </main>
     </div>
     <script src="../js/diagram-controls.js"></script>

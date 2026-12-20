@@ -6,6 +6,7 @@
     <title>Enterprise Agentic Analytics Platform</title>
     <link rel="stylesheet" href="../css/project-details.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/diagrams/ba-mcp-agent.css">
     <style>
         .tech-table {
             width: 100%;
@@ -74,19 +75,17 @@
                 </div>
             </div>
 
-            <div class="workflow">
-                <h2>System Architecture</h2>
-                <div id="diagram-container">
-                    <!-- Placeholder for the architecture figure -->
-                    <img src="../assets/images/BA_MCP_agent.jpg" style="width: 100%; height: auto;" />
-                    <div class="diagram-controls">
-                        <button id="zoom-in" title="Zoom In">+</button>
-                        <button id="zoom-out" title="Zoom Out">-</button>
-                        <button id="reset-view" title="Reset View">&#x21bb;</button>
-                    </div>
-                </div>
-            </div>
+            <section class="workflow architecture-workflow ba-dia-workflow" aria-labelledby="ba-arch-heading">
+                <h2 id="ba-arch-heading">System Architecture</h2>
+                <p class="ba-dia__lead">Reference architecture: intent gate → agent (vLLM + schema context) → MCP data boundary → Synapse/ADLS. Open the ⋯ menu on the diagram to export PNG or PDF.</p>
 
+                <iframe
+                    class="ba-dia-frame"
+                    title="Enterprise Agentic Analytics Platform architecture diagram"
+                    src="../assets/diagrams/business-analytics-agent-architecture.html?embed=1&amp;v=path-ab-clear"
+                    loading="lazy"
+                ></iframe>
+            </section>
         </main>
     </div>
     <script src="../js/diagram-controls.js"></script>

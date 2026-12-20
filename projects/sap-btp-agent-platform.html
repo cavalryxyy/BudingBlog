@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SAP BTP Enterprise Platform &amp; Agent Application as a Service</title>
     <link rel="stylesheet" href="../css/project-details.css">
+    <link rel="stylesheet" href="../css/diagrams/ba-mcp-agent.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
+    </head>
 <body>
     <div class="container">
         <header>
@@ -55,6 +56,18 @@
                     </div>
                 </div>
             </div>
+
+            <section class="workflow architecture-workflow ba-dia-workflow" aria-labelledby="sap-btp-arch-heading">
+                <h2 id="sap-btp-arch-heading">System Architecture</h2>
+                <p class="ba-dia__lead">Reference flow: client channels → FastAPI harness (XSUAA) → turn router → Google ADK root agent → MCP skills; grounded Q&amp;A paginates Docupedia reads in HANA, while process automation uses enterprise MCP and FTR REST into SAP ERP. Open the ⋯ menu on the diagram to export PNG or PDF.</p>
+
+                <iframe
+                    class="ba-dia-frame"
+                    title="SAP BTP Agent Application Platform architecture diagram"
+                    src="../assets/diagrams/sap-btp-agent-platform-architecture.html?embed=1&amp;v=ux-cleanup"
+                    loading="lazy"
+                ></iframe>
+            </section>
         </main>
     </div>
     <script src="../js/diagram-controls.js"></script>

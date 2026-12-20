@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAP BTP Agent Platform — Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background: #020617;
+      min-height: 100vh;
+      padding: 1.25rem;
+      color: white;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .header { margin-bottom: 1.25rem; }
+    .header-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; }
+    .pulse-dot {
+      width: 12px; height: 12px; background: #22d3ee;
+      border-radius: 50%; animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle { color: #94a3b8; font-size: 0.8rem; margin-left: 1.75rem; line-height: 1.5; max-width: 52rem; }
+    .diagram-container {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: 1rem; border: 1px solid #1e293b;
+      padding: 1rem; overflow-x: auto;
+    }
+    svg { width: 100%; min-width: 900px; display: block; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+    .card { background: rgba(15, 23, 42, 0.5); border-radius: 0.75rem; border: 1px solid #1e293b; padding: 1rem; }
+    .card-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .card-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .card-dot.cyan { background: #22d3ee; }
+    .card-dot.emerald { background: #34d399; }
+    .card-dot.violet { background: #a78bfa; }
+    .card-dot.amber { background: #fbbf24; }
+    .card-dot.rose { background: #fb7185; }
+    .card h3 { font-size: 0.8rem; font-weight: 600; }
+    .card ul { list-style: none; color: #94a3b8; font-size: 0.7rem; line-height: 1.45; }
+    .card li { margin-bottom: 0.3rem; }
+    .footer { text-align: center; margin-top: 1rem; color: #475569; font-size: 0.7rem; }
+    .toolbar { display: flex; gap: 0.5rem; margin-left: auto; flex-shrink: 0; align-items: center; }
+    .toolbar-toggle {
+      background: transparent; border: none; color: #475569; cursor: pointer;
+      font-size: 1.25rem; line-height: 1; padding: 0.25rem 0.5rem;
+      border-radius: 0.375rem;
+    }
+    .toolbar-toggle:hover { color: #94a3b8; background: rgba(30, 41, 59, 0.5); }
+    .toolbar-actions { display: none; gap: 0.5rem; }
+    .toolbar.expanded .toolbar-actions { display: flex; }
+    .toolbar-actions button {
+      background: rgba(30, 41, 59, 0.8); border: 1px solid #334155; color: #94a3b8;
+      padding: 0.35rem 0.65rem; border-radius: 0.375rem; font-family: inherit;
+      font-size: 0.7rem; cursor: pointer;
+    }
+    .toolbar-actions button:hover { color: white; border-color: #475569; }
+    @media print { .toolbar { display: none !important; } }
+    body.embed-mode { padding: 0; min-height: auto; }
+    body.embed-mode .cards, body.embed-mode .footer { display: none; }
+    body.embed-mode .header { margin-bottom: 0.75rem; }
+    body.embed-mode h1 { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="container" id="report-container">
+    <div class="header">
+      <div class="header-row">
+        <div class="pulse-dot"></div>
+        <h1>SAP BTP Agent Application Platform</h1>
+        <div class="toolbar">
+          <div class="toolbar-actions">
+            <button onclick="copyAsImage(this)">📋 Copy</button>
+            <button onclick="downloadPNG(this)">🖼️ PNG</button>
+            <button onclick="downloadPDF(this)">📄 PDF</button>
+          </div>
+          <button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')" title="Export options" aria-label="Export options">⋯</button>
+        </div>
+      </div>
+      <p class="subtitle">Client channels enter a FastAPI harness on Cloud Foundry; the turn router classifies scenarios before a Google ADK root agent invokes skill modules (MCP tools). Grounded Q&amp;A paginates Docupedia corpus reads in HANA; process automation fans out to enterprise MCP workflows and FTR REST APIs into SAP ERP.</p>
+    </div>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1040 788" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+          </marker>
+          <marker id="arrow-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee" />
+          </marker>
+          <marker id="arrow-violet" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa" />
+          </marker>
+          <marker id="arrow-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24" />
+          </marker>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <rect width="100%" height="100%" fill="url(#grid)" />
+
+        <!-- Connections (behind components) -->
+        <path d="M 250 144 L 250 168 L 207 168 L 207 224" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>
+        <path d="M 520 144 L 520 224" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>
+        <path d="M 790 144 L 790 168 L 207 168 L 207 224" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrow-cyan)"/>
+        <text x="214" y="196" fill="#22d3ee" font-size="8">① ingress</text>
+
+        <line x1="295" y1="252" x2="305" y2="252" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <line x1="480" y1="252" x2="490" y2="252" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <line x1="665" y1="252" x2="675" y2="252" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="392" y="244" fill="#94a3b8" font-size="7">② route</text>
+        <text x="577" y="244" fill="#94a3b8" font-size="7">③ agent</text>
+        <text x="762" y="244" fill="#94a3b8" font-size="7">④ skills</text>
+
+        <path d="M 762 280 L 762 318" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)"/>
+        <text x="770" y="302" fill="#a78bfa" font-size="8">⑤ Q&amp;A</text>
+
+        <path d="M 812 280 L 812 318 L 656 318 L 656 356" fill="none" stroke="#fb923c" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="720" y="312" fill="#fb923c" font-size="8">⑥ MCP</text>
+
+        <path d="M 848 280 L 848 318 L 848 356" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="856" y="332" fill="#34d399" font-size="8">⑦ REST</text>
+
+        <path d="M 316 430 L 316 448" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)"/>
+        <text x="324" y="442" fill="#94a3b8" font-size="8">⑧ read</text>
+
+        <path d="M 656 418 L 656 448 L 760 448" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path d="M 848 418 L 848 448 L 820 448" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <text x="668" y="442" fill="#94a3b8" font-size="8">⑨ workflow</text>
+
+        <line x1="577" y1="252" x2="870" y2="252" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+        <text x="720" y="244" fill="#fbbf24" font-size="8">⑩ LLM</text>
+
+        <!-- Client channels -->
+        <rect x="88" y="40" width="904" height="120" rx="8" fill="transparent" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="104" y="58" fill="#22d3ee" font-size="9" font-weight="600">Client channels</text>
+
+        <rect x="130" y="72" width="230" height="72" rx="6" fill="#0f172a"/>
+        <rect x="130" y="72" width="230" height="72" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="245" y="100" fill="white" font-size="10" font-weight="600" text-anchor="middle">FTR self-service portal</text>
+        <text x="245" y="118" fill="#94a3b8" font-size="8" text-anchor="middle">guided UX · OAuth session</text>
+        <text x="245" y="132" fill="#64748b" font-size="7" text-anchor="middle">primary customer entry</text>
+
+        <rect x="405" y="72" width="230" height="72" rx="6" fill="#0f172a"/>
+        <rect x="405" y="72" width="230" height="72" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="520" y="100" fill="white" font-size="10" font-weight="600" text-anchor="middle">SSE streaming API</text>
+        <text x="520" y="118" fill="#94a3b8" font-size="8" text-anchor="middle">token stream · long turns</text>
+        <text x="520" y="132" fill="#64748b" font-size="7" text-anchor="middle">live agent responses</text>
+
+        <rect x="680" y="72" width="230" height="72" rx="6" fill="#0f172a"/>
+        <rect x="680" y="72" width="230" height="72" rx="6" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="795" y="100" fill="white" font-size="10" font-weight="600" text-anchor="middle">A2A agent API</text>
+        <text x="795" y="118" fill="#94a3b8" font-size="8" text-anchor="middle">agent-to-agent contracts</text>
+        <text x="795" y="132" fill="#64748b" font-size="7" text-anchor="middle">orchestration peers</text>
+
+        <!-- SAP BTP boundary -->
+        <rect x="88" y="172" width="904" height="544" rx="12" fill="rgba(251, 191, 36, 0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
+        <text x="104" y="190" fill="#fbbf24" font-size="10" font-weight="600">SAP BTP · Cloud Foundry runtime</text>
+
+        <rect x="108" y="202" width="864" height="108" rx="8" fill="transparent" stroke="#34d399" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="122" y="218" fill="#34d399" font-size="8" font-weight="600">Harness · routing · root agent · skills</text>
+
+        <rect x="120" y="224" width="175" height="58" rx="6" fill="#0f172a"/>
+        <rect x="120" y="224" width="175" height="58" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="207" y="246" fill="white" font-size="10" font-weight="600" text-anchor="middle">FastAPI harness</text>
+        <text x="207" y="262" fill="#94a3b8" font-size="8" text-anchor="middle">XSUAA · OAuth 2.0</text>
+        <text x="207" y="274" fill="#fb7185" font-size="7" text-anchor="middle">auth boundary</text>
+
+        <rect x="305" y="224" width="175" height="58" rx="6" fill="#0f172a"/>
+        <rect x="305" y="224" width="175" height="58" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="392" y="246" fill="white" font-size="10" font-weight="600" text-anchor="middle">Turn router</text>
+        <text x="392" y="262" fill="#94a3b8" font-size="8" text-anchor="middle">scenario classifier</text>
+        <text x="392" y="274" fill="#64748b" font-size="7" text-anchor="middle">Q&amp;A vs process intent</text>
+
+        <rect x="490" y="224" width="175" height="58" rx="6" fill="#0f172a"/>
+        <rect x="490" y="224" width="175" height="58" rx="6" fill="rgba(76, 29, 149, 0.35)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="577" y="246" fill="white" font-size="10" font-weight="600" text-anchor="middle">Root LLM agent</text>
+        <text x="577" y="262" fill="#94a3b8" font-size="8" text-anchor="middle">Google ADK orchestration</text>
+        <text x="577" y="274" fill="#a78bfa" font-size="7" text-anchor="middle">plans tool calls</text>
+
+        <rect x="675" y="224" width="175" height="58" rx="6" fill="#0f172a"/>
+        <rect x="675" y="224" width="175" height="58" rx="6" fill="rgba(136, 19, 55, 0.35)" stroke="#fb7185" stroke-width="1.5"/>
+        <text x="762" y="246" fill="white" font-size="10" font-weight="600" text-anchor="middle">Skill modules</text>
+        <text x="762" y="262" fill="#94a3b8" font-size="8" text-anchor="middle">MCP tool surface</text>
+        <text x="762" y="274" fill="#fb7185" font-size="7" text-anchor="middle">governed execution</text>
+
+        <!-- SAP AI Core (external to chain) -->
+        <rect x="870" y="228" width="108" height="48" rx="6" fill="#0f172a"/>
+        <rect x="870" y="228" width="108" height="48" rx="6" fill="rgba(120, 53, 15, 0.35)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="924" y="248" fill="white" font-size="9" font-weight="600" text-anchor="middle">SAP AI Core</text>
+        <text x="924" y="264" fill="#94a3b8" font-size="7" text-anchor="middle">managed models</text>
+
+        <!-- Grounded Q&A -->
+        <rect x="108" y="318" width="420" height="232" rx="8" fill="transparent" stroke="#a78bfa" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="122" y="334" fill="#a78bfa" font-size="8" font-weight="600">Grounded Q&amp;A</text>
+
+        <rect x="126" y="356" width="380" height="74" rx="6" fill="#0f172a"/>
+        <rect x="126" y="356" width="380" height="74" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="316" y="382" fill="white" font-size="10" font-weight="600" text-anchor="middle">Corpus search → paginated reads</text>
+        <text x="316" y="400" fill="#94a3b8" font-size="8" text-anchor="middle">DCI retrieval · chunk-aware paging</text>
+        <text x="316" y="416" fill="#a78bfa" font-size="7" text-anchor="middle">98.3% E2E automation path</text>
+
+        <rect x="196" y="448" width="240" height="80" rx="6" fill="#0f172a"/>
+        <rect x="196" y="448" width="240" height="80" rx="6" fill="rgba(76, 29, 149, 0.45)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="316" y="478" fill="white" font-size="10" font-weight="600" text-anchor="middle">SAP HANA</text>
+        <text x="316" y="496" fill="#94a3b8" font-size="8" text-anchor="middle">Docupedia knowledge model</text>
+        <text x="316" y="512" fill="#64748b" font-size="7" text-anchor="middle">Recall@3 · grounded citations</text>
+
+        <!-- Process automation -->
+        <rect x="548" y="318" width="424" height="232" rx="8" fill="transparent" stroke="#34d399" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="562" y="334" fill="#34d399" font-size="8" font-weight="600">Process automation</text>
+
+        <rect x="566" y="356" width="180" height="62" rx="6" fill="#0f172a"/>
+        <rect x="566" y="356" width="180" height="62" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.5"/>
+        <text x="656" y="380" fill="white" font-size="10" font-weight="600" text-anchor="middle">Enterprise workflow MCP</text>
+        <text x="656" y="398" fill="#94a3b8" font-size="8" text-anchor="middle">BTP-registered tools</text>
+        <text x="656" y="410" fill="#fb923c" font-size="7" text-anchor="middle">long-running flows</text>
+
+        <rect x="758" y="356" width="180" height="62" rx="6" fill="#0f172a"/>
+        <rect x="758" y="356" width="180" height="62" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+        <text x="848" y="380" fill="white" font-size="10" font-weight="600" text-anchor="middle">FTR backend REST</text>
+        <text x="848" y="398" fill="#94a3b8" font-size="8" text-anchor="middle">OData / BAPI facades</text>
+        <text x="848" y="410" fill="#64748b" font-size="7" text-anchor="middle">transactional APIs</text>
+
+        <rect x="620" y="448" width="280" height="72" rx="6" fill="#0f172a"/>
+        <rect x="620" y="448" width="280" height="72" rx="6" fill="rgba(30, 41, 59, 0.55)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="760" y="478" fill="white" font-size="10" font-weight="600" text-anchor="middle">SAP ERP workflows</text>
+        <text x="760" y="496" fill="#94a3b8" font-size="8" text-anchor="middle">automated customer processes</text>
+        <text x="760" y="512" fill="#64748b" font-size="7" text-anchor="middle">~70% LLM token reduction vs RAG-only</text>
+
+        <!-- Flow guide (right gutter) -->
+        <rect x="108" y="562" width="396" height="56" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="120" y="582" fill="#c4b5fd" font-size="9" font-weight="700">Grounded path</text>
+        <text x="120" y="596" fill="#94a3b8" font-size="7">Skills → corpus search → HANA Docupedia · paginated reads</text>
+        <text x="120" y="608" fill="#64748b" font-size="7">Violet arrows ⑤⑧</text>
+
+        <rect x="520" y="562" width="452" height="56" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+        <text x="532" y="582" fill="#6ee7b7" font-size="9" font-weight="700">Automation path</text>
+        <text x="532" y="596" fill="#94a3b8" font-size="7">Skills → MCP workflows + REST APIs → ERP execution</text>
+        <text x="532" y="608" fill="#64748b" font-size="7">Orange / green arrows ⑥⑦⑨</text>
+
+        <!-- Legend (below BTP boundary y=716) -->
+        <text x="108" y="734" fill="white" font-size="10" font-weight="600">Legend</text>
+        <rect x="108" y="744" width="14" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+        <text x="128" y="752" fill="#94a3b8" font-size="8">Channels</text>
+        <rect x="188" y="744" width="14" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+        <text x="208" y="752" fill="#94a3b8" font-size="8">Harness / REST</text>
+        <rect x="298" y="744" width="14" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+        <text x="318" y="752" fill="#94a3b8" font-size="8">Agent / HANA</text>
+        <rect x="408" y="744" width="14" height="10" rx="2" fill="rgba(136, 19, 55, 0.35)" stroke="#fb7185" stroke-width="1"/>
+        <text x="428" y="752" fill="#94a3b8" font-size="8">MCP skills</text>
+        <rect x="508" y="744" width="14" height="10" rx="2" fill="rgba(120, 53, 15, 0.35)" stroke="#fbbf24" stroke-width="1"/>
+        <text x="528" y="752" fill="#94a3b8" font-size="8">SAP BTP / AI Core</text>
+        <line x1="628" y1="749" x2="660" y2="749" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <text x="666" y="752" fill="#94a3b8" font-size="8">LLM ⑩</text>
+        <line x1="718" y1="749" x2="750" y2="749" stroke="#22d3ee" stroke-width="1.5"/>
+        <text x="756" y="752" fill="#94a3b8" font-size="8">Ingress ①</text>
+      </svg>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><div class="card-dot cyan"></div><h3>What it does</h3></div>
+        <ul>
+          <li>• Customers use portal, SSE, or A2A to reach one BTP agent service</li>
+          <li>• Router picks grounded Q&amp;A vs ERP process automation per turn</li>
+          <li>• ADK root agent invokes MCP skills instead of ad-hoc integrations</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot emerald"></div><h3>Technology route</h3></div>
+        <ul>
+          <li>• FastAPI + XSUAA on Cloud Foundry; Google ADK orchestration</li>
+          <li>• Docupedia corpus in HANA with paginated DCI reads</li>
+          <li>• Enterprise MCP + FTR REST into SAP ERP / OData · BAPI</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-dot amber"></div><h3>Outcomes</h3></div>
+        <ul>
+          <li>• 98.3% E2E automation (118/120) on customer process Q&amp;A</li>
+          <li>• 92% Recall@3 · 96% groundedness on knowledge answers</li>
+          <li>• SAP AI Core for managed inference · ~70% token reduction</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer">SAP BTP Agent Platform · architecture-diagram skill · derived from portfolio flowchart TB</p>
+  </div>
+
+  <script>
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embed-mode');
+    }
+    async function copyAsImage(btn) {
+      const orig = btn.textContent;
+      try {
+        const el = document.getElementById('report-container');
+        const r = el.getBoundingClientRect();
+        const pad = 32;
+        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        btn.textContent = '✓ Copied!';
+      } catch (e) { btn.textContent = '✗ Failed'; }
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+    async function downloadPNG(btn) {
+      const orig = btn.textContent;
+      btn.textContent = '⏳ ...';
+      try {
+        const el = document.getElementById('report-container');
+        const r = el.getBoundingClientRect();
+        const pad = 32;
+        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+        const link = document.createElement('a');
+        link.download = 'sap-btp-agent-platform.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        btn.textContent = '✓ Done!';
+      } catch (e) { btn.textContent = '✗ Failed'; }
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+    async function downloadPDF(btn) {
+      const orig = btn.textContent;
+      btn.textContent = '⏳ ...';
+      try {
+        const el = document.getElementById('report-container');
+        const r = el.getBoundingClientRect();
+        const pad = 32;
+        const canvas = await html2canvas(document.body, { backgroundColor: '#020617', scale: 2, useCORS: true, ignoreElements: (e) => e.classList && e.classList.contains('toolbar'), x: r.left + window.scrollX - pad, y: r.top + window.scrollY - pad, width: r.width + pad * 2, height: r.height + pad * 2 });
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const orientation = canvas.width > canvas.height ? 'landscape' : 'portrait';
+        const pdf = new jsPDF({ orientation, unit: 'px', format: [canvas.width, canvas.height], hotfixes: ['px_scaling'] });
+        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+        pdf.save('sap-btp-agent-platform.pdf');
+        btn.textContent = '✓ Done!';
+      } catch (e) { btn.textContent = '✗ Failed'; }
+      setTimeout(() => btn.textContent = orig, 2000);
+    }
+  </script>
+</body>
+</html>
