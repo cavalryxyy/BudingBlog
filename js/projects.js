@@ -1,8 +1,6 @@
 // Projects Section JavaScript
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize projects section
-    initProjectsSection();
-});
+document.addEventListener('DOMContentLoaded', initProjectsSection);
+document.addEventListener('projectsLoaded', initProjectsSection);
 
 function initProjectsSection() {
     // Add hover effects to project cards (click handlers are now inline)

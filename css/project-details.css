@@ -416,12 +416,57 @@ ul li::before {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-/* Diagram container improvements */
+/* Diagram container — pan/zoom for static images */
 #diagram-container {
     position: relative;
     width: 100%;
-    overflow: auto;
-    min-height: 500px;
+    height: 500px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    cursor: grab;
+    background-color: #f9f9f9;
+}
+
+#diagram-container.diagram-container--tall {
+    height: 600px;
+}
+
+#diagram-container.panning {
+    cursor: grabbing;
+}
+
+#diagram-container img,
+#diagram-container svg {
+    display: block;
+    transform-origin: 0 0;
+    user-select: none;
+    -webkit-user-drag: none;
+    will-change: transform;
+}
+
+.back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
 }
 
 /* Ensure Mermaid diagrams are responsive */

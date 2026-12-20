@@ -123,6 +123,19 @@
     overflow: visible !important;
 }
 
+.projects-load-hint {
+    text-align: center;
+    color: rgba(245, 245, 245, 0.85);
+    padding: 2rem;
+    max-width: 36rem;
+    margin: 0 auto;
+}
+
+.projects-load-hint code {
+    font-size: 0.9em;
+    color: #00aaff;
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));  /* Increased from 300px */
