@@ -61,11 +61,16 @@ BudingBlog/
 │   └── projects.css                    # Projects section styles
 ├── js/
 │   ├── main.js                         # Global functionality
+│   ├── load-projects.js                # Fetches sections/projects.html into the homepage
+│   ├── diagram-controls.js             # Pan/zoom for project architecture images
 │   ├── welcome.js                      # Welcome section interactions
 │   ├── skills.js                       # Skill tree animations
-│   └── projects.js                     # Projects interactions
+│   ├── projects.js                     # Projects section animations
+│   └── resume.js                       # Resume modal & JotForm
 ├── sections/
-│   └── projects.html                   # Dynamic projects content
+│   └── projects.html                   # Single source for project cards (homepage)
+├── scripts/
+│   └── strip-project-diagram-boilerplate.py  # One-off migration helper (optional)
 ├── assets/
 │   ├── backgrounds/                    # Section background images
 │   │   ├── welcome_1.jpeg
@@ -141,6 +146,10 @@ Live site: [https://cavalryxyy.github.io/BudingBlog/](https://cavalryxyy.github.
 
 # Or manually start the server
 python3 live-reload.py
+
+# Windows (PowerShell)
+pip install -r requirements-dev.txt
+./start-dev.ps1
 ```
 
 ### Features
