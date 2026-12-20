@@ -41,9 +41,9 @@
 }
 
 .role-section {
-    margin-bottom: 3rem;
-    padding: 2rem;
-    border-radius: 16px;
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1.15rem;
+    border-radius: 12px;
     background: rgba(45, 55, 72, 0.8); /* Glassmorphism background */
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -60,8 +60,9 @@
 }
 
 .role-section h3 {
-    font-size: 1.8rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.45rem;
+    margin-bottom: 0.35rem;
+    line-height: 1.25;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: #f8fafc; /* Light text color */
@@ -73,24 +74,32 @@
 }
 
 .role-subtitle {
-    margin-top: 0.35rem;
-    font-size: 0.95rem;
+    margin-top: 0.15rem;
+    margin-bottom: 0;
+    font-size: 0.9rem;
     opacity: 0.85;
     font-weight: 400;
 }
 
-.role-section p {
-    margin-bottom: 1.5rem;
+.role-header p {
+    margin: 0 0 0.3rem;
     opacity: 0.9;
-    color: #cbd5e1; /* Light gray text */
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.role-header p:last-child {
+    margin-bottom: 0;
 }
 
 .role-header {
     cursor: pointer;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    padding: 1rem 0;
+    gap: 0.75rem;
+    padding: 0;
 }
 
 .role-header:hover {
@@ -98,11 +107,13 @@
 }
 
 .role-toggle {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     transition: transform 0.3s ease;
     color: #00aaff; /* Blue accent color */
     opacity: 0.8;
-    margin-left: 1rem;
+    margin-left: 0.25rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
 }
 
 .role-section.expanded .role-toggle {
@@ -115,7 +126,7 @@
 
 .projects-container {
     display: none !important;
-    margin-top: 1rem;
+    margin-top: 0.65rem;
     visibility: hidden !important;
     opacity: 0 !important;
     height: 0 !important;
@@ -248,11 +259,11 @@
     }
     
     .role-section {
-        padding: 1.5rem;
+        padding: 0.75rem 1rem;
     }
     
     .role-section h3 {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
     }
     
     .projects-grid {
